@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1326"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon192.png"><title>Banco 2D · phaser</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f20;color:#e8f1ff;font:14px system-ui;display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));overflow:hidden}
+header,footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0}
+strong{color:#77f1dc;margin-right:auto;letter-spacing:1px}button,select{font:600 14px system-ui;border:1px solid #354969;border-radius:12px;padding:0 12px;color:inherit;background:#182946;min-height:44px}
+button:disabled,select:disabled{opacity:.52}#start{background:#75edd4;color:#07192d}#view{display:grid;place-items:center;flex:1;min-height:0;container-type:size}
+canvas{width:min(100cqw,177.77778cqh)!important;height:min(56.25cqw,100cqh)!important;touch-action:none;outline:0}
+footer{justify-content:space-between;font-variant-numeric:tabular-nums;font-size:12px;color:#b1c7eb}
+#status{color:#82efd6}#notice{position:absolute;bottom:15%;background:#102541;padding:10px;border-radius:10px;max-width:90%;pointer-events:none}
+@media(orientation:portrait){#view:after{content:"Gira el teléfono para continuar";position:absolute;background:#152641;padding:14px}}
+@media(max-height:460px){header{gap:4px}button,select{padding:0 7px;font-size:13px}strong{font-size:12px}}
+</style></head>
+<body><header><strong>◉ phaser</strong>
+<select id="level" aria-label="Carga"><option>Baja</option><option>Media</option><option>Alta</option><option>Extrema</option></select>
+<select id="length" aria-label="Duración"><option value="120">2 min</option><option value="1200">20 min</option></select>
+<button id="start" disabled>Iniciar prueba</button><button id="resume" disabled>Recuperar</button>
+<button id="check">Verificar offline</button><button id="download">JSON ↓</button></header>
+<div id="view"><canvas id="canvas" width="960" height="540" tabindex="0"></canvas><div id="notice">Preparando recursos…</div></div>
+<footer><span id="status">Cargando</span><span id="stats"></span><span id="storage">Caché pendiente</span></footer>
+<script src="./panel.js"></script>
+<script type="module" src="./engine.js"></script>
+
+</body></html>
